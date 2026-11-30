@@ -6,7 +6,7 @@ nav_order: 3
 
 # Contest Rules
 
-**Updated: 21 September 2026.**
+**Updated: 30 November 2026.**
 
 These rules cover the Individual Contest and Team Contest of the International Collegiate Artificial Intelligence Contest (ICAIC). They may be updated before the event to address omissions, inconsistencies, or new information, without substantial changes to the format.
 
@@ -78,7 +78,7 @@ Contestants use organizer-provided laptops and are scored individually. During t
 
 ### 2.2. Contest Environment
 
-- The programming language is Python, with JupyterLab as the main development environment. The Python environment cannot be changed during the contest.
+- The programming language is Python, with VS Code in the browser as the main development environment. The Python environment cannot be changed during the contest.
 - Every contestant or team receives the same compute resources for solution development and evaluation.
 - Each task may require submission of code, model artifacts, task outputs, or a combination of these, as specified in the task statement.
 - Contestant laptops, development environments, and the grading system have no internet access during the contest. Only internal contest services are accessible. External downloads and APIs are prohibited.
@@ -90,7 +90,7 @@ Contestants use organizer-provided laptops and are scored individually. During t
 
 ### 2.3. Supplies and Personal Items
 
-**Provided:** Blank paper, writing tools, Clarification Request Forms, snacks, and water.
+**Provided:** Blank paper, writing tools, snacks, and water.
 
 **Allowed:** Writing utensils, small non-electronic mascots, non-electronic earplugs, ID badges, snacks, and water.
 
@@ -110,7 +110,7 @@ Contestants must be seated at least 10 minutes before the start. They must not t
 
 Task statements are in English. During the contest, contestants must use English when communicating with contest officials, and officials will respond in English.
 
-Questions about task details, rules, or grading may be submitted to the Scientific Committee through the contest system or written forms. Responses may be:
+Questions about task details, rules, or grading may be submitted to the Scientific Committee through the contest system. Responses may be:
 
 - Yes or no.
 - A reference to a section of the task statement, contest rules, or appendix.
