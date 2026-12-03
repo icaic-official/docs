@@ -6,7 +6,7 @@ nav_order: 4
 
 # Technical Appendix
 
-**Updated: 17 November 2026.**
+**Updated: 4 December 2026.**
 
 This appendix applies to **both the Individual Contest and the Team Contest**. Each team receives the same resources and limits as one individual contestant.
 
@@ -15,7 +15,8 @@ This appendix applies to **both the Individual Contest and the Team Contest**. E
 | Component | Specification |
 | --- | --- |
 | Contest platform | Provides task statements, datasets, solution submission, final submission selection, and evaluation scores. |
-| Operating system | Ubuntu 26.04 LTS |
+| Operating system | Ubuntu 24.04 LTS |
+| GPU driver | NVIDIA driver 580, CUDA 13.0 |
 | Main development environment | Visual Studio Code (VS Code) 1.127 in the browser (code-server 4.127), accessed through the internal contest network, with GPU access on the training and evaluation machines. |
 | Python | Python 3.13 |
 
@@ -99,11 +100,12 @@ Required datasets and documentation are provided within the contest environment.
 | --- | --- |
 | Evaluation runtime | Maximum **15 minutes per evaluation run**, unless the task statement explicitly states otherwise |
 | Submissions | Maximum **30 submissions per task per individual contestant or team** |
-| Upload size | **100 MB hard limit per submission**; tasks may set lower limits |
+| Upload size | **10 MB hard limit per submission**, counted over the whole repository; tasks may set lower limits |
 
 **Notes:**
 
 - Multiple submissions may be queued concurrently.
 - Runtime limits use wall-clock time and include training, model loading, preprocessing, and inference within the evaluation run.
+- Upload size is the total size of all files in your repository, including the provided task files; Git history and files written during evaluation do not count.
 - Submitted files are fixed at submission time; later edits do not affect them.
 - Task statements specify submission requirements and evaluation procedures.
