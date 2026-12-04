@@ -6,7 +6,7 @@ nav_order: 3
 
 # Contest Rules
 
-**Updated: 21 September 2026.**
+**Updated: 4 December 2026.**
 
 These rules cover the Individual Contest and Team Contest of the International Collegiate Artificial Intelligence Contest (ICAIC). They may be updated before the event to address omissions, inconsistencies, or new information, without substantial changes to the format.
 
@@ -78,7 +78,7 @@ Contestants use organizer-provided laptops and are scored individually. During t
 
 ### 2.2. Contest Environment
 
-- The programming language is Python, with JupyterLab as the main development environment. The Python environment cannot be changed during the contest.
+- The programming language is Python, with VS Code in the browser as the main development environment. The Python environment cannot be changed during the contest.
 - Every contestant or team receives the same compute resources for solution development and evaluation.
 - Each task may require submission of code, model artifacts, task outputs, or a combination of these, as specified in the task statement.
 - Contestant laptops, development environments, and the grading system have no internet access during the contest. Only internal contest services are accessible. External downloads and APIs are prohibited.
@@ -90,7 +90,7 @@ Contestants use organizer-provided laptops and are scored individually. During t
 
 ### 2.3. Supplies and Personal Items
 
-**Provided:** Blank paper, writing tools, Clarification Request Forms, snacks, and water.
+**Provided:** Blank paper, writing tools, snacks, and water.
 
 **Allowed:** Writing utensils, small non-electronic mascots, non-electronic earplugs, ID badges, snacks, and water.
 
@@ -110,7 +110,7 @@ Contestants must be seated at least 10 minutes before the start. They must not t
 
 Task statements are in English. During the contest, contestants must use English when communicating with contest officials, and officials will respond in English.
 
-Questions about task details, rules, or grading may be submitted to the Scientific Committee through the contest system or written forms. Responses may be:
+Questions about task details, rules, or grading may be submitted to the Scientific Committee through the contest system. Responses may be:
 
 - Yes or no.
 - A reference to a section of the task statement, contest rules, or appendix.
@@ -228,9 +228,9 @@ Displayed score = 74.0741
 
 All raw metrics, conversions, normalization, and summation use IEEE 754 double precision with no intermediate rounding. Reports, leaderboards, and certificates display four decimal places. Rankings, submission-selection comparisons, and medal boundaries use full-precision values.
 
-A submission that times out, exceeds memory limits, crashes, produces malformed output, or yields a non-finite metric receives **0 points**, without applying metric conversion or normalization. A task with no submission receives **0 points**.
+A submission that times out, exceeds memory limits, fails with a runtime error, produces malformed output, or yields a non-finite metric receives **0 points**, without applying metric conversion or normalization. A task with no submission receives **0 points**.
 
-All submissions count against the submission limit, including failed submissions. Platform-side failures are corrected and the affected evaluations rerun without consuming additional attempts. Alternatively, the SC may ignore an affected submission, excluding it from scoring and final submission selection and restoring one attempt.
+All submissions count against the submission limit, including those that fail because of the submitted code. Platform-side failures do not count: they are corrected and the affected evaluations rerun without consuming additional attempts. Alternatively, the SC may ignore an affected submission, excluding it from scoring and final submission selection and restoring one attempt.
 
 If a contestant or team is disqualified from a contest, their submissions are excluded from that contest's normalization. The grading system recalculates the affected validation and test normalization targets, all affected scores and totals, rankings, and medal allocations using the remaining eligible participants. Published results are corrected accordingly.
 
@@ -244,7 +244,7 @@ For each task where a selected submission beats the test baseline, count the tim
 
 ### 2.9. Ending the Contest
 
-Warnings are given 15, 5, and 1 minute before the end. When the contest ends, contestants must stop immediately and wait for instructions to leave their desks.
+Contestants may not leave the contest hall before the contest ends. Warnings are given 15, 5, and 1 minute before the end. When the contest ends, contestants must stop immediately and wait for instructions to leave their desks.
 
 Substantial technical problems may justify extra time, decided case by case. Contestants must report technical issues immediately as described in Section 2.6.
 
@@ -258,6 +258,9 @@ Cheating is prohibited, including:
 - Communicating with unauthorized people during the contest.
 - Bringing prohibited items (see Section 2.3) into the contest hall.
 - Attempting unauthorized access to test data.
+- Any activity intended to disrupt or exploit the contest system or other participants.
+
+Cheating or malicious activity may result in disqualification from either or both contests, as decided by the SC. Disqualified participants' results are handled under Section 2.8.
 
 ### 2.11. Results and Appeals
 
