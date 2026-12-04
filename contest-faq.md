@@ -6,7 +6,7 @@ nav_order: 5
 
 # Contest FAQ
 
-**Updated: 30 November 2026.**
+**Updated: 4 December 2026.**
 
 This FAQ answers common questions about the contest environment for the Individual Contest and the Team Contest. If it conflicts with a task statement, the [Contest Rules](contest-rules.md), or the [Technical Appendix](technical-appendix.md), those documents prevail.
 
@@ -152,7 +152,7 @@ Later edits do not change a submission that has already been made.
 
 ## 5. Restoring Original Files
 
-Each task repository has a Git branch named `original` with the starting files. Back up your work before restoring anything.
+The first commit of each task repository contains the starting files. **Back up your work before restoring anything. Restoring permanently replaces your current version, and lost work is your responsibility.**
 
 ### 5.1. How do I restore the original `solution.py`?
 
@@ -160,7 +160,7 @@ In a terminal in your task folder:
 
 ```bash
 cp solution.py solution_backup.py
-git checkout original -- solution.py
+git checkout $(git rev-list --max-parents=0 HEAD) -- solution.py
 ```
 
 ### 5.2. How do I restore other original files?
@@ -168,8 +168,8 @@ git checkout original -- solution.py
 Use the same command with the file or folder path:
 
 ```bash
-git checkout original -- data
-git checkout original -- data/train.npz
+git checkout $(git rev-list --max-parents=0 HEAD) -- data
+git checkout $(git rev-list --max-parents=0 HEAD) -- data/train.npz
 ```
 
 ### 5.3. What if Git cannot restore a file?
@@ -213,27 +213,19 @@ The packages listed in the [Technical Appendix](technical-appendix.md), the Pyth
 
 No. Installing packages during the contest is prohibited, and there is no internet access.
 
-### 7.3. Can I use CatBoost, XGBoost, or LightGBM?
-
-Yes.
-
-### 7.4. Can I use TensorFlow or Keras?
-
-No. They are not installed.
-
-### 7.5. Which pretrained models can I use?
+### 7.3. Which pretrained models can I use?
 
 Only models supplied with a task as part of its data and described in its task statement.
 
-### 7.6. Can I use an AI assistant?
+### 7.4. Can I use an AI assistant?
 
 No. LLM-based assistance is prohibited, including chat assistants, copilots, browser assistants, and AI coding agents, whether local or remote. If a task provides an LLM, you may use that model for help with any task in the same contest.
 
-### 7.7. Where does my code run?
+### 7.5. Where does my code run?
 
 VS Code runs in the browser on a GPU machine allocated to you or your team. The laptop has no GPU.
 
-### 7.8. Where is the documentation?
+### 7.6. Where is the documentation?
 
 Offline documentation for the listed packages is available through DevDocs.
 
@@ -249,7 +241,7 @@ Each task is scored from 0 at the baseline to 100 at a target based on the Scien
 
 ### 8.3. Where can I find the baseline score?
 
-The baseline scores 0 normalized points. The Local testing section of the task notebook describes the baseline. Submitting the unmodified starter `solution.py` shows its validation result, but uses one submission.
+The task description on the contest platform states the baseline score. The baseline scores 0 normalized points.
 
 ### 8.4. Are Scientific Committee scores shown?
 
@@ -266,8 +258,10 @@ You may select up to two submissions per task before the deadline, including sub
 | Selected by you | Evaluated on test data |
 | --- | --- |
 | Two | Both selected submissions. |
-| One | That submission and your other submission with the highest validation score. |
-| None | Your two submissions with the highest validation scores. |
+| One | That submission and your other submission with the best validation score. |
+| None | Your two submissions with the best validation scores. |
+
+If validation scores are tied, the newest submission is chosen.
 
 Your task score is the higher normalized test score of the two.
 
@@ -291,7 +285,8 @@ No.
 
 ### 9.5. Do failed submissions count toward the limit?
 
-Yes. The limit is 30 submissions per task, and failed submissions count. Submissions affected by a confirmed platform-side failure are rerun without using another submission.
+- **Yes**, if the failure is caused by your code.
+- **No**, if the failure is on the organizers' or platform's side. The submission is rerun without using another submission.
 
 ## 10. Where to Ask
 
@@ -322,16 +317,12 @@ Report it at once, even in the last minutes. Stop at your current deadline and s
 
 ### 12.1. Can I leave early?
 
-Follow the organizers' instructions. When the contest ends, stop at once and wait for instructions before leaving your desk. If you have reported a technical problem that is not yet resolved, stay at your seat.
+No. Stay in the hall until the contest ends. When it ends, stop at once and wait for instructions before leaving your desk. If you have reported a technical problem that is not yet resolved, stay at your seat.
 
-### 12.2. What if I click "Finish contest" by mistake?
-
-Raise the technical assistance card at once.
-
-### 12.3. Can I write intermediate files?
+### 12.2. Can I write intermediate files?
 
 Yes, in your task folder or a temporary directory. Files outside your submission are not available during grading.
 
-### 12.4. How does the Team Contest differ?
+### 12.3. How does the Team Contest differ?
 
 The three teammates share one laptop and have the same GPU allocation, submission limit, and evaluation limits as one individual contestant. Teammates may talk to each other, and otherwise only to contest staff.
