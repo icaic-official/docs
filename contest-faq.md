@@ -82,7 +82,7 @@ FileNotFoundError: [Errno 2] No such file or directory: 'weights.pt'
 FileNotFoundError: [Errno 2] No such file or directory: 'data/train.npz'
 ```
 
-During grading, the working directory is not your task folder. Load submitted files relative to `solution.py`:
+During grading, only the files you committed and pushed are available. Load them relative to `solution.py`:
 
 ```python
 from pathlib import Path
@@ -91,7 +91,7 @@ HERE = Path(__file__).resolve().parent
 weights_path = HERE / "weights.pt"
 ```
 
-The `data/` folder is not pushed with your submission. The grader passes its data to your code as described in the task statement. Files that `solution.py` loads, such as model weights, must be committed and pushed with it. Each submission is limited to 100 MB unless the task statement sets a lower limit.
+Reading files from `data/` in `solution.py` may not work during grading. Your code receives its data from the grader, as described in the task statement. Files that `solution.py` loads, such as model weights, must be committed and pushed with it. Each submission is limited to 10 MB, counted over the whole repository, unless the task statement sets a lower limit.
 
 ### 2.5. Can my code read the hidden data?
 
