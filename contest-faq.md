@@ -34,9 +34,11 @@ Every submission runs on a small pre-validation set first. If it fails there, no
 
 | Run | Data | Shown to you |
 | --- | --- | --- |
-| Pre-validation | A small pre-validation set | Verdict, error messages, and stack traces |
-| Validation | Validation data (`public` score) | Verdict and raw validation metric only |
+| Pre-validation | A small pre-validation set | Verdict, score, error messages, stack traces, and exact time and memory |
+| Validation | Validation data (`public` score) | Verdict, raw validation metric, and approximate time and memory |
 | Test | Hidden test data (`private` score) | Nothing during the contest. It runs after the contest on your final submissions. |
+
+The pre-validation score does not count toward your ranking. Validation time and memory are rounded up to the next 10 seconds and 256 MB, so they are approximate. The time and memory shown for the whole submission are the larger of the two runs.
 
 ### 1.3. What should I do if my submission receives Crash?
 
