@@ -6,11 +6,11 @@ nav_order: 5
 
 # Contest FAQ
 
-**Updated: 4 December 2026.**
+**Updated: 6 December 2026.**
 
 This FAQ answers common questions about the contest environment for the Individual Contest and the Team Contest. If it conflicts with a task statement, the [Contest Rules](contest-rules.md), or the [Technical Appendix](technical-appendix.md), those documents prevail.
 
-Each task has its own folder in your VS Code workspace, such as `~/task_name`. The task folder contains the task statement notebook (`task_name.ipynb`), the starter `solution.py`, and a `data/` folder with the public data.
+Each task has its own folder in your VS Code workspace, such as `~/workspace/task_name`. The task folder contains the task statement notebook (`task_name.ipynb`), the starter `solution.py`, and a `data/` folder with the public data.
 
 ## 1. Verdicts
 
@@ -19,22 +19,32 @@ Each task has its own folder in your VS Code workspace, such as `~/task_name`. T
 | Verdict | Meaning |
 | --- | --- |
 | OK | The solution ran and was scored. |
-| Runtime Error (RE) | The code raised an exception or exited unexpectedly. |
+| Runtime Error (RE) | The code had a syntax error, raised an exception, or exited unexpectedly. |
 | Time Limit Exceeded (TLE) | The evaluation run exceeded its wall-clock limit of 15 minutes, unless the task statement states otherwise. The limit includes training, model loading, preprocessing, and inference. |
-| Memory Limit Exceeded (MLE) | The code exceeded the memory limit. |
-| Presentation Error (PE) | The output did not have the type, shape, or format required by the Solution section of the task statement. |
-| Wrong Answer (WA) | The output was valid but incorrect. A task may use this verdict for individual tests. |
+| Memory Limit Exceeded (MLE) | The code ran out of memory, either CPU RAM or GPU memory. |
+| Presentation Error (PE) | `solution.py` or the entry point required in the task statement is missing, the code imports a package that is not available, or the output did not have the type, shape, or format required by the Solution section of the task statement. |
+| Wrong Answer (WA) | Used only where a task statement says so. |
 | Crash | A failure on the contest side, often shown with 0 ms running time. |
 
-A submission that receives RE, TLE, MLE, or PE, or produces a non-finite metric, scores 0 points.
+A submission that receives RE, TLE, MLE, PE, or WA, or produces a non-finite metric, gets the worst score.
 
-### 1.2. What should I do if my submission receives Crash?
+### 1.2. How is a submission run?
+
+Every submission runs on a small pre-validation set first. If it fails there, nothing else is graded, it gets the worst score, and it still counts as one of your submissions.
+
+| Run | Data | Shown to you |
+| --- | --- | --- |
+| Pre-validation | A small pre-validation set | Verdict, error messages, and stack traces |
+| Validation | Validation data (`public` score) | Verdict and raw validation metric only |
+| Test | Hidden test data (`private` score) | Nothing during the contest. It runs after the contest on your final submissions. |
+
+### 1.3. What should I do if my submission receives Crash?
 
 Platform-side failures are corrected and rerun without using another submission. If Crash verdicts persist, raise the technical assistance card.
 
 ## 2. Common Runtime Errors
 
-The grader does not run your notebook. It imports `solution.py` in a new Python process and calls the functions or classes named in the task statement, so code that works in your notebook can fail during grading. Before submitting, restart the notebook kernel and run the self-check in the Local testing section of the task notebook.
+The grader does not run your notebook. It imports `solution.py` in a new Python process and calls the functions or classes named in the task statement, so code that works in your notebook can fail during grading. Before submitting, restart the notebook kernel and run the self-check in the Local testing section of the task notebook. Error messages are shown only for the pre-validation run.
 
 ### 2.1. Missing imports or helpers
 
@@ -43,7 +53,7 @@ NameError: name 'torch' is not defined
 ModuleNotFoundError: No module named 'my_helpers'
 ```
 
-`solution.py` uses something that was imported or defined only in your notebook. Put every import and helper that `solution.py` needs in `solution.py` itself, or in a file you commit with it.
+`solution.py` uses something that was imported or defined only in your notebook. A `NameError` gives RE. A missing module gives PE. Put every import and helper that `solution.py` needs in `solution.py` itself, or in a file you commit with it.
 
 ### 2.2. CUDA tensors converted to NumPy
 
@@ -99,10 +109,10 @@ No. Test data and the reference answers for validation and test data are hidden.
 
 ## 3. Opening a Terminal
 
-In VS Code, open the menu (☰) and choose `Terminal → New Terminal`, or press `` Ctrl+` ``. Then go to your task folder:
+In VS Code, open the menu icon (☰) and choose `Terminal → New Terminal`, or press `` Ctrl+` ``. The terminal opens in a task folder. To go to another task folder:
 
 ```bash
-cd ~/task_name
+cd ~/workspace/task_name
 ```
 
 ## 4. Git and Submitting
@@ -110,29 +120,29 @@ cd ~/task_name
 ### 4.1. How do I submit?
 
 1. Save `solution.py` and any files it loads.
-2. Open the Source Control view in the left sidebar (`Ctrl+Shift+G`).
-3. Stage `solution.py` and any files it loads with the `+` icon next to each file.
-4. Enter a commit message and click Commit.
-5. Push with Sync Changes, or with `… → Push`.
-6. On the task page of the contest platform, click Check.
+2. Open the Source Control view in the left sidebar (`Ctrl+Shift+G`) and find the task by name.
+3. Under Changes, hover over `solution.py` and click the Stage Changes icon (+). Do the same for any files it loads. Do not click the Discard Changes icon (↶) next to it.
+4. Enter a commit message in the box under that task's name and click Commit.
+5. Click the blue Sync Changes button under the message box, and confirm with OK. If the button does not appear, for example because another file still has changes, open the More Actions icon (…) and choose Push.
+6. On the task page of the contest platform, click Submit. The dialog shows the commit that will be tested. If it is not your latest commit, click the refresh icon (↻), then Submit.
 
-The latest pushed commit is tested.
+The commit shown in the Submit dialog is tested. To see output or errors, open the submission and click the arrow on its test row.
 
 ### 4.2. Which files are submitted?
 
 `solution.py`, together with any small files it loads that you commit and push. The task statement may require other files. Changes to the statement notebook do not affect grading.
 
-### 4.3. The platform says this commit has already been tested. What should I do?
+### 4.3. The platform says "You've already submitted this solution". What should I do?
 
-A commit can be tested only once. Change something, then commit, push, and click Check again.
+Each commit can be submitted only once. This message means the commit was already submitted, so it is not tested again and does not use one of your submissions. Change something, then commit, push, click the refresh icon (↻) in the Submit dialog, and click Submit again.
 
 ### 4.4. My commit appears in VS Code but is not tested. Why?
 
-The commit has probably not been pushed. Push it, then click Check.
+The commit has probably not been pushed. The Submit dialog then shows your last pushed commit instead. Push, click the refresh icon (↻) in the dialog, check the commit, then click Submit.
 
 ### 4.5. Git says I am not in a repository. What should I do?
 
-Go to your task folder in the terminal (see Section 3). If the Source Control view shows no repository, open the task folder with `File → Open Folder`. If the problem continues, raise the technical assistance card.
+Go to the task folder in the terminal (see Section 3). If the Source Control view shows no repository, open the task folder with `File → Open Folder`. If the problem continues, raise the technical assistance card.
 
 ### 4.6. How do I keep earlier versions of my solution?
 
@@ -142,13 +152,13 @@ Each pushed commit is a saved version. You can also keep copies:
 cp solution.py solution_v1.py
 ```
 
-The grader imports only `solution.py`. To submit an earlier version, copy it back to `solution.py`, then commit, push, and click Check:
+The grader imports only `solution.py`. To submit an earlier version, copy it back to `solution.py`, then commit, push, and click Submit:
 
 ```bash
 cp solution_v1.py solution.py
 ```
 
-Later edits do not change a submission that has already been made.
+Edits that are not committed and pushed are not submitted. Later edits do not change a submission that has already been made.
 
 ## 5. Restoring Original Files
 
@@ -156,12 +166,14 @@ The first commit of each task repository contains the starting files. **Back up 
 
 ### 5.1. How do I restore the original `solution.py`?
 
-In a terminal in your task folder:
+In a terminal in the task folder:
 
 ```bash
 cp solution.py solution_backup.py
 git checkout $(git rev-list --max-parents=0 HEAD) -- solution.py
 ```
+
+Then commit and push to submit it.
 
 ### 5.2. How do I restore other original files?
 
@@ -321,7 +333,7 @@ No. Stay in the hall until the contest ends. When it ends, stop at once and wait
 
 ### 12.2. Can I write intermediate files?
 
-Yes, in your task folder or a temporary directory. Files outside your submission are not available during grading.
+Yes, in the task folder or a temporary directory. Files outside your submission are not available during grading.
 
 ### 12.3. How does the Team Contest differ?
 
