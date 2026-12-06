@@ -136,7 +136,7 @@ Tasks use the following data for development and evaluation. Task statements may
 
 After the contest, the grading system evaluates the selected submissions on hidden test data using the task's evaluation procedure.
 
-The Validation Leaderboard is public, showing contestant or team identities, their best normalized validation score per task, and overall rankings by the sum of those scores.
+The Validation Leaderboard is public, showing contestant or team identities, their best raw validation score per task, and overall rankings by the sum of those scores.
 
 It updates live until one hour before the scheduled end of each contest, then stays frozen until after the closing ceremony. During the freeze, private submission feedback shows evaluation status and raw validation metrics only. Updated normalized scores and normalization targets are withheld until the leaderboard is unfrozen.
 
