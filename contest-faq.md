@@ -263,7 +263,7 @@ No.
 
 ### 8.5. Why has the leaderboard stopped changing?
 
-The Validation Leaderboard is frozen from one hour before the scheduled end of the contest until after the closing ceremony. During the freeze, your submissions show their evaluation status and raw validation metrics, but not normalized scores.
+The Validation Leaderboard is frozen from one hour before the scheduled end of the contest until after the closing ceremony. During the freeze, your submissions show their evaluation status and raw validation metrics.
 
 ### 8.6. Which submissions count for final scoring?
 

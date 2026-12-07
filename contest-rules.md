@@ -136,9 +136,9 @@ Tasks use the following data for development and evaluation. Task statements may
 
 After the contest, the grading system evaluates the selected submissions on hidden test data using the task's evaluation procedure.
 
-The Validation Leaderboard is public, showing contestant or team identities, their best raw validation score per task, and overall rankings by the sum of those scores.
+The Validation Leaderboard is public, showing contestant or team identities and their best raw validation score for each task, with a separate ranking for each task.
 
-It updates live until one hour before the scheduled end of each contest, then stays frozen until after the closing ceremony. During the freeze, private submission feedback shows evaluation status and raw validation metrics only. Updated normalized scores and normalization targets are withheld until the leaderboard is unfrozen.
+It updates live until one hour before the scheduled end of each contest, then stays frozen until after the closing ceremony. During the freeze, private submission feedback shows evaluation status and raw validation metrics only, and the leaderboard is not updated until it is unfrozen.
 
 #### Selecting Submissions for Final Scoring
 
@@ -189,7 +189,7 @@ Clamp `Norm_Score` to 0–100.
 | --- | --- |
 | `Min_Score` | The baseline solution's higher-is-better score. |
 | `SC_Score` | The Scientific Committee solution's higher-is-better score. |
-| `Max_Submission` | For validation, the highest valid higher-is-better validation score across all participants' evaluated submissions. For test normalization, the highest valid higher-is-better test score across only the submissions selected for test evaluation under Section 2.7, including automatic selections. |
+| `Max_Submission` | The highest valid higher-is-better test score across only the submissions selected for test evaluation under Section 2.7, including automatic selections. |
 | `Reference_Score` | The committee-derived reference target. |
 | `Max_Score` | The target for 100 points. If there are no valid evaluated submissions, use `Reference_Score`. |
 | `Norm_Score` | The normalized task score. |
@@ -232,7 +232,7 @@ A submission that times out, exceeds memory limits, fails with a runtime error, 
 
 All submissions count against the submission limit, including those that fail because of the submitted code. Platform-side failures do not count: they are corrected and the affected evaluations rerun without consuming additional attempts. Alternatively, the SC may ignore an affected submission, excluding it from scoring and final submission selection and restoring one attempt.
 
-If a contestant or team is disqualified from a contest, their submissions are excluded from that contest's normalization. The grading system recalculates the affected validation and test normalization targets, all affected scores and totals, rankings, and medal allocations using the remaining eligible participants. Published results are corrected accordingly.
+If a contestant or team is disqualified from a contest, their submissions are excluded from that contest's normalization. The grading system recalculates the affected test normalization targets, all affected scores and totals, rankings, and medal allocations using the remaining eligible participants. Published results are corrected accordingly.
 
 A participant's final task score is the **higher normalized test score of their two selected submissions**. If only one submission is available, its test score counts; if neither produces a valid result, the task score is 0.
 
